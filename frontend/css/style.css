@@ -186,6 +186,35 @@ th { background: #e5e7eb; }
 .chart-box h3 { margin: 0 0 8px; font-size: 1rem; }
 [hidden] { display: none !important; }
 
+/* ---------- Insights ---------- */
+.insights-status {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+.insights-status.info { background: #dbeafe; color: #1e3a8a; border: 1px solid #1d4ed8; }
+.insights-status.error { background: #fee2e2; color: #7f1d1d; border: 1px solid var(--danger); }
+
+#insights-results h3 { font-size: 1.05rem; margin: 0 0 8px; }
+.insight-block { margin-top: 20px; }
+.insight-block ul { margin: 0; padding-left: 20px; }
+.insight-block li { margin-bottom: 8px; }
+
+.forecast-card {
+  margin-top: 12px;
+  background: #f9fafb;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+}
+.forecast-amount { display: block; font-size: 1.8rem; margin: 4px 0; }
+.verdict { margin: 0 0 6px; font-weight: bold; }
+.verdict.ok { color: #14532d; }
+.verdict.over { color: var(--danger); }
+.verdict.none { color: var(--muted); }
+.small-text { margin: 0; color: var(--muted); font-size: 1rem; }
+
 /* ---------- Phone screens ---------- */
 @media (max-width: 600px) {
   .filter-row, .chart-area { grid-template-columns: 1fr; }

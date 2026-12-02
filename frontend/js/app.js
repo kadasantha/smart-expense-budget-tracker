@@ -236,6 +236,7 @@ function renderAll() {
   renderTable();
   renderBudget();
   renderCharts(getFilteredExpenses(), filterByCategory(expenses));
+  updateInsightsNotice();
 }
 
 // ---------- Start ----------
@@ -249,7 +250,9 @@ function init() {
   document.getElementById("filter-month").addEventListener("change", renderAll);
   document.getElementById("clear-filters").addEventListener("click", clearFilters);
   document.getElementById("export-csv").addEventListener("click", exportCsv);
-  initBudget(function () { return expenses; });
+  const expensesProvider = function () { return expenses; };
+  initBudget(expensesProvider, updateInsightsNotice);
+  initInsights(expensesProvider);
   renderAll();
 }
 

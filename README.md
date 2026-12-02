@@ -54,5 +54,5 @@ To regenerate the data and models: `python ml/generate_data.py`, then run `ml/tr
 | 5 | Synthetic data generator | done |
 | 6 | ML training notebook | done |
 | 7 | Flask API + pytest | done |
-| 8 | Connect frontend to API (Insights panel) | todo |
+| 8 | Connect frontend to API (Insights panel) | done |
 | 9 | Testing, polish, final README | todo |

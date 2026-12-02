@@ -5,6 +5,7 @@ const WARNING_PERCENT = 80; // yellow warning starts here
 
 let budgets = loadBudgets();  // e.g. { "2026-12": 50000 }
 let getExpenses = function () { return []; }; // replaced by initBudget()
+let onBudgetChange = function () {};          // replaced by initBudget()
 
 // ---------- Helpers ----------
 
@@ -104,6 +105,7 @@ function handleBudgetSave(event) {
   budgets[month] = value;
   document.getElementById("storage-warning").hidden = saveBudgets(budgets);
   renderBudget();
+  onBudgetChange();
 }
 
 // Put the saved budget of the chosen month into the input box
@@ -116,11 +118,20 @@ function showBudgetInInput() {
 function handleMonthChange() {
   showBudgetInInput();
   renderBudget();
+  onBudgetChange();
 }
 
-// expensesProvider is a function that returns the current expenses list
-function initBudget(expensesProvider) {
+// The month chosen in the budget section and its budget (null if not set)
+function getSelectedMonthAndBudget() {
+  const month = document.getElementById("month").value;
+  return { month: month, budget: budgets[month] || null };
+}
+
+// expensesProvider returns the current expenses list.
+// changeCallback is called when the month or a budget changes.
+function initBudget(expensesProvider, changeCallback) {
   getExpenses = expensesProvider;
+  onBudgetChange = changeCallback;
   document.getElementById("month").value = currentMonth();
   document.getElementById("month").addEventListener("change", handleMonthChange);
   document.getElementById("budget-form").addEventListener("submit", handleBudgetSave);

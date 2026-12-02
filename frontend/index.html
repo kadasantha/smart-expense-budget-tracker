@@ -137,12 +137,58 @@
       </div>
     </section>
 
+    <!-- Insights (needs the backend) -->
+    <section class="card" aria-labelledby="insights-title">
+      <h2 id="insights-title">Insights</h2>
+      <p>Get a forecast, unusual expenses and tips for the month chosen in <strong>Monthly Budget</strong>.
+         This part needs the backend to be running.</p>
+      <button type="button" id="get-insights" class="btn btn-primary">Get Insights</button>
+
+      <p id="insights-status" class="insights-status" role="status" hidden></p>
+      <p id="insights-outdated" class="insights-status info" hidden>
+        Your data changed after these insights were made. Press Get Insights again to update them.
+      </p>
+
+      <div id="insights-results" hidden>
+        <h3 id="insights-month"></h3>
+
+        <div class="forecast-card">
+          <span class="summary-label">Predicted spending by month end</span>
+          <strong id="forecast-amount" class="forecast-amount"></strong>
+          <p id="forecast-verdict" class="verdict"></p>
+          <p id="forecast-days" class="small-text"></p>
+          <p id="forecast-method" class="small-text"></p>
+        </div>
+
+        <div id="shares-box" class="insight-block">
+          <h3>Where your money goes</h3>
+          <canvas id="shares-chart"></canvas>
+        </div>
+
+        <div class="insight-block">
+          <h3>High-spending categories</h3>
+          <p id="high-categories"></p>
+        </div>
+
+        <div class="insight-block">
+          <h3>Unusual expenses</h3>
+          <ul id="anomaly-list"></ul>
+        </div>
+
+        <div class="insight-block">
+          <h3>Recommendations</h3>
+          <ul id="recommendation-list"></ul>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/budget.js"></script>
   <script src="js/charts.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

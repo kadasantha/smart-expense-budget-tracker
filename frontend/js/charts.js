@@ -87,6 +87,39 @@ function drawMonthChart(list) {
   });
 }
 
+// Insights panel: horizontal bar chart of each category's share (%) of the month's spending.
+// shares comes from the API: [{ category, amount, percent }]
+let sharesChart = null;
+
+function drawSharesChart(shares) {
+  if (typeof Chart === "undefined") return;
+  sharesChart = drawChart(sharesChart, "shares-chart", {
+    type: "bar",
+    data: {
+      labels: shares.map(function (share) { return share.category; }),
+      datasets: [{
+        data: shares.map(function (share) { return share.percent; }),
+        backgroundColor: shares.map(function (share) { return CATEGORY_COLORS[share.category]; })
+      }]
+    },
+    options: {
+      indexAxis: "y",
+      scales: { x: { beginAtZero: true, title: { display: true, text: "% of spending" } } },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function (context) {
+              const share = shares[context.dataIndex];
+              return share.percent + "% (Rs. " + formatMoney(share.amount) + ")";
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
 // categoryList: expenses after both filters. monthList: expenses after the category filter only.
 function renderCharts(categoryList, monthList) {
   const hasChartLib = typeof Chart !== "undefined";
