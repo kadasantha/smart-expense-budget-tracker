@@ -1,4 +1,4 @@
-// app.js - add expenses (with validation), show them, delete them.
+// app.js - add expenses (with validation), filter, show, delete and export them.
 // Expenses are saved with storage.js (loaded before this file) on every change.
 
 const CATEGORIES = [
@@ -67,10 +67,10 @@ function showErrors(errors) {
 
 // ---------- Form ----------
 
-function fillCategoryDropdown() {
-  const select = document.getElementById("category");
-  const placeholder = new Option("-- Select category --", "");
-  select.add(placeholder);
+// Fill a <select> with the first option (placeholder) and all categories
+function fillCategoryDropdown(selectId, placeholderText) {
+  const select = document.getElementById(selectId);
+  select.add(new Option(placeholderText, ""));
   CATEGORIES.forEach(function (name) {
     select.add(new Option(name, name));
   });
@@ -106,15 +106,68 @@ function handleSubmit(event) {
   });
   persistExpenses();
   resetForm();
-  renderTable();
-  renderBudget();
+  renderAll();
+}
+
+// ---------- Filters ----------
+
+// Expenses that match the category filter (empty value = all categories)
+function filterByCategory(list) {
+  const category = document.getElementById("filter-category").value;
+  return list.filter(function (expense) {
+    return category === "" || expense.category === category;
+  });
+}
+
+// Expenses that match the month filter (empty value = all months)
+function filterByMonth(list) {
+  const month = document.getElementById("filter-month").value;
+  return list.filter(function (expense) {
+    return month === "" || expense.date.startsWith(month);
+  });
+}
+
+// Expenses that match both filters
+function getFilteredExpenses() {
+  return filterByMonth(filterByCategory(expenses));
+}
+
+function clearFilters() {
+  document.getElementById("filter-category").value = "";
+  document.getElementById("filter-month").value = "";
+  renderAll();
+}
+
+// ---------- CSV export ----------
+
+// Wrap a value in quotes for CSV. A leading = + - @ is neutralised so
+// spreadsheet programs do not run it as a formula.
+function csvCell(value) {
+  let text = String(value);
+  if (/^[=+\-@]/.test(text)) text = "'" + text;
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+
+// Download the expenses currently shown in the table as a .csv file
+function exportCsv() {
+  const rows = [["Date", "Category", "Description", "Amount"]];
+  sortedExpenses(getFilteredExpenses()).forEach(function (expense) {
+    rows.push([expense.date, expense.category, expense.description, expense.amount]);
+  });
+  const text = rows.map(function (row) { return row.map(csvCell).join(","); }).join("\r\n");
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8;" }));
+  link.download = "expenses.csv";
+  link.click();
+  URL.revokeObjectURL(link.href);
 }
 
 // ---------- Table ----------
 
 // Newest first: by date, then by id (id grows with time)
-function sortedExpenses() {
-  return expenses.slice().sort(function (a, b) {
+function sortedExpenses(list) {
+  return list.slice().sort(function (a, b) {
     if (a.date !== b.date) return a.date < b.date ? 1 : -1;
     return b.id - a.id;
   });
@@ -148,13 +201,24 @@ function makeRow(expense) {
   return row;
 }
 
+// Show the filtered expenses and their total
 function renderTable() {
+  const shown = getFilteredExpenses();
   const body = document.getElementById("expense-body");
   body.innerHTML = "";
-  sortedExpenses().forEach(function (expense) {
+  sortedExpenses(shown).forEach(function (expense) {
     body.appendChild(makeRow(expense));
   });
-  document.getElementById("empty-message").hidden = expenses.length > 0;
+
+  const total = shown.reduce(function (sum, expense) { return sum + expense.amount; }, 0);
+  document.getElementById("filtered-total").textContent =
+    shown.length + " expense(s), total Rs. " + formatMoney(total);
+
+  const message = document.getElementById("empty-message");
+  message.hidden = shown.length > 0;
+  message.textContent = expenses.length === 0
+    ? "No expenses yet. Add your first one above."
+    : "No expenses match the selected filters.";
 }
 
 function deleteExpense(id) {
@@ -163,18 +227,30 @@ function deleteExpense(id) {
     return expense.id !== id;
   });
   persistExpenses();
+  renderAll();
+}
+
+// Redraw everything that depends on the expenses or the filters.
+// The month chart ignores the month filter so you can compare months.
+function renderAll() {
   renderTable();
   renderBudget();
+  renderCharts(getFilteredExpenses(), filterByCategory(expenses));
 }
 
 // ---------- Start ----------
 
 function init() {
-  fillCategoryDropdown();
+  fillCategoryDropdown("category", "-- Select category --");
+  fillCategoryDropdown("filter-category", "All categories");
   document.getElementById("date").value = todayString();
   document.getElementById("expense-form").addEventListener("submit", handleSubmit);
-  renderTable();
+  document.getElementById("filter-category").addEventListener("change", renderAll);
+  document.getElementById("filter-month").addEventListener("change", renderAll);
+  document.getElementById("clear-filters").addEventListener("click", clearFilters);
+  document.getElementById("export-csv").addEventListener("click", exportCsv);
   initBudget(function () { return expenses; });
+  renderAll();
 }
 
 init();
