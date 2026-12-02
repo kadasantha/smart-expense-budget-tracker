@@ -11,60 +11,122 @@
     "results": [
       {
         "model": "Baseline (avg daily x days)",
-        "MAE": 24837.277,
-        "R2": -2.292
+        "MAE": 27945.835,
+        "R2": -4.6
       },
       {
         "model": "Linear Regression",
-        "MAE": 7295.633,
-        "R2": 0.771
+        "MAE": 8361.897,
+        "R2": 0.701
       },
       {
         "model": "Ridge",
-        "MAE": 7295.59,
-        "R2": 0.771
+        "MAE": 8361.887,
+        "R2": 0.701
       },
       {
         "model": "Random Forest",
-        "MAE": 7914.643,
-        "R2": 0.727
+        "MAE": 8534.777,
+        "R2": 0.666
       }
     ]
   },
   "anomaly": {
-    "chosen_contamination": 0.02,
+    "chosen_feature_set": "ratio + category + weekday",
+    "chosen_contamination": 0.01,
     "features": [
-      "amount",
+      "amount_ratio",
       "category_code",
       "weekday"
     ],
     "results": [
       {
-        "method": "Isolation Forest (contamination=0.01)",
+        "method": "Isolation Forest | original | contamination=0.01",
+        "train_f1": 0.361,
         "precision": 0.521,
         "recall": 0.308,
         "f1": 0.387
       },
       {
-        "method": "Isolation Forest (contamination=0.02)",
+        "method": "Isolation Forest | original | contamination=0.02",
+        "train_f1": 0.37,
         "precision": 0.377,
         "recall": 0.486,
         "f1": 0.425
       },
       {
-        "method": "Isolation Forest (contamination=0.03)",
+        "method": "Isolation Forest | original | contamination=0.03",
+        "train_f1": 0.339,
         "precision": 0.299,
         "recall": 0.591,
         "f1": 0.397
       },
       {
-        "method": "Isolation Forest (contamination=0.05)",
+        "method": "Isolation Forest | original | contamination=0.05",
+        "train_f1": 0.282,
         "precision": 0.206,
         "recall": 0.7,
         "f1": 0.318
       },
       {
+        "method": "Isolation Forest | improved (+ amount_ratio) | contamination=0.01",
+        "train_f1": 0.553,
+        "precision": 0.737,
+        "recall": 0.498,
+        "f1": 0.594
+      },
+      {
+        "method": "Isolation Forest | improved (+ amount_ratio) | contamination=0.02",
+        "train_f1": 0.551,
+        "precision": 0.543,
+        "recall": 0.709,
+        "f1": 0.615
+      },
+      {
+        "method": "Isolation Forest | improved (+ amount_ratio) | contamination=0.03",
+        "train_f1": 0.48,
+        "precision": 0.41,
+        "recall": 0.777,
+        "f1": 0.537
+      },
+      {
+        "method": "Isolation Forest | improved (+ amount_ratio) | contamination=0.05",
+        "train_f1": 0.364,
+        "precision": 0.267,
+        "recall": 0.826,
+        "f1": 0.404
+      },
+      {
+        "method": "Isolation Forest | ratio + category + weekday | contamination=0.01",
+        "train_f1": 0.671,
+        "precision": 0.852,
+        "recall": 0.628,
+        "f1": 0.723
+      },
+      {
+        "method": "Isolation Forest | ratio + category + weekday | contamination=0.02",
+        "train_f1": 0.626,
+        "precision": 0.577,
+        "recall": 0.777,
+        "f1": 0.662
+      },
+      {
+        "method": "Isolation Forest | ratio + category + weekday | contamination=0.03",
+        "train_f1": 0.519,
+        "precision": 0.415,
+        "recall": 0.822,
+        "f1": 0.552
+      },
+      {
+        "method": "Isolation Forest | ratio + category + weekday | contamination=0.05",
+        "train_f1": 0.373,
+        "precision": 0.269,
+        "recall": 0.854,
+        "f1": 0.41
+      },
+      {
         "method": "Z-score > 2.5 per category",
+        "train_f1": 0.668,
         "precision": 0.672,
         "recall": 0.713,
         "f1": 0.692

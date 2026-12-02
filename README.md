@@ -34,18 +34,25 @@ pip install -r requirements.txt
 ```
 
 ## Run
-Instructions for running the backend and opening the frontend will be added as each phase is finished.
+Backend (from the `backend` folder, with the virtual environment active):
+```
+python app.py        # API on http://127.0.0.1:5000  (check: http://127.0.0.1:5000/health)
+pytest               # run the tests
+```
+Frontend: open `frontend/index.html` in a browser (no server needed).
+
+To regenerate the data and models: `python ml/generate_data.py`, then run `ml/train_model.ipynb` (Kernel > Restart & Run All).
 
 ## Build phases
 | Phase | Content | Status |
 |---|---|---|
 | 0 | Project setup | done |
-| 1 | Expense form, validation, table, delete | todo |
-| 2 | localStorage save/load | todo |
-| 3 | Budget, totals, progress bar, alerts | todo |
-| 4 | Filters and charts | todo |
-| 5 | Synthetic data generator | todo |
-| 6 | ML training notebook | todo |
-| 7 | Flask API + pytest | todo |
+| 1 | Expense form, validation, table, delete | done |
+| 2 | localStorage save/load | done |
+| 3 | Budget, totals, progress bar, alerts | done |
+| 4 | Filters and charts | done |
+| 5 | Synthetic data generator | done |
+| 6 | ML training notebook | done |
+| 7 | Flask API + pytest | done |
 | 8 | Connect frontend to API (Insights panel) | todo |
 | 9 | Testing, polish, final README | todo |
