@@ -6,3 +6,8 @@ numpy==2.5.5
 scikit-learn==1.9.1
 joblib==1.6.0
 pytest==9.2.0
+
+# Notebook (ml/train_model.ipynb)
+matplotlib==3.11.2
+notebook==7.6.5
+ipykernel==7.4.0

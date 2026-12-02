@@ -1,0 +1,74 @@
+{
+  "forecast": {
+    "best_model": "Ridge",
+    "features": [
+      "day_of_month",
+      "cumulative_spend",
+      "avg_daily_spend",
+      "weekend_spend_share"
+    ],
+    "split": "80/20 by user",
+    "results": [
+      {
+        "model": "Baseline (avg daily x days)",
+        "MAE": 24837.277,
+        "R2": -2.292
+      },
+      {
+        "model": "Linear Regression",
+        "MAE": 7295.633,
+        "R2": 0.771
+      },
+      {
+        "model": "Ridge",
+        "MAE": 7295.59,
+        "R2": 0.771
+      },
+      {
+        "model": "Random Forest",
+        "MAE": 7914.643,
+        "R2": 0.727
+      }
+    ]
+  },
+  "anomaly": {
+    "chosen_contamination": 0.02,
+    "features": [
+      "amount",
+      "category_code",
+      "weekday"
+    ],
+    "results": [
+      {
+        "method": "Isolation Forest (contamination=0.01)",
+        "precision": 0.521,
+        "recall": 0.308,
+        "f1": 0.387
+      },
+      {
+        "method": "Isolation Forest (contamination=0.02)",
+        "precision": 0.377,
+        "recall": 0.486,
+        "f1": 0.425
+      },
+      {
+        "method": "Isolation Forest (contamination=0.03)",
+        "precision": 0.299,
+        "recall": 0.591,
+        "f1": 0.397
+      },
+      {
+        "method": "Isolation Forest (contamination=0.05)",
+        "precision": 0.206,
+        "recall": 0.7,
+        "f1": 0.318
+      },
+      {
+        "method": "Z-score > 2.5 per category",
+        "precision": 0.672,
+        "recall": 0.713,
+        "f1": 0.692
+      }
+    ]
+  }
+}
