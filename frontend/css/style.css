@@ -45,6 +45,16 @@ body {
 }
 .card h2 { margin-top: 0; font-size: 1.25rem; }
 
+.warning {
+  background: #fef3c7;
+  border: 1px solid #b45309;
+  color: #78350f;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 0 0 16px;
+}
+.warning[hidden] { display: none; }
+
 /* ---------- Form ---------- */
 .field { margin-bottom: 14px; }
 

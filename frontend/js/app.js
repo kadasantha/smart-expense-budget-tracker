@@ -1,5 +1,5 @@
-// app.js - Phase 1: add expenses (with validation), show them, delete them.
-// Data is only kept in memory for now. Saving to localStorage comes in Phase 2.
+// app.js - add expenses (with validation), show them, delete them.
+// Expenses are saved with storage.js (loaded before this file) on every change.
 
 const CATEGORIES = [
   "Food", "Transport", "Bills", "Shopping",
@@ -7,7 +7,13 @@ const CATEGORIES = [
 ];
 const MAX_DESCRIPTION = 100;
 
-let expenses = []; // each: { id, amount, category, date, description }
+let expenses = loadExpenses(); // each: { id, amount, category, date, description }
+
+// Save the list and show a warning if the browser refused to save
+function persistExpenses() {
+  const saved = saveExpenses(expenses);
+  document.getElementById("storage-warning").hidden = saved;
+}
 
 // ---------- Small helpers ----------
 
@@ -106,6 +112,7 @@ function handleSubmit(event) {
     date: data.date,
     description: data.description
   });
+  persistExpenses();
   resetForm();
   renderTable();
 }
@@ -162,6 +169,7 @@ function deleteExpense(id) {
   expenses = expenses.filter(function (expense) {
     return expense.id !== id;
   });
+  persistExpenses();
   renderTable();
 }
 
