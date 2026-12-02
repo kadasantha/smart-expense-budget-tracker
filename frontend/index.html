@@ -18,6 +18,36 @@
       Warning: your browser could not save the data. It will be lost when you close this page.
     </p>
 
+    <!-- Monthly budget -->
+    <section class="card" aria-labelledby="budget-title">
+      <h2 id="budget-title">Monthly Budget</h2>
+      <form id="budget-form" class="budget-form" novalidate>
+        <div class="field">
+          <label for="month">Month</label>
+          <input type="month" id="month" placeholder="YYYY-MM">
+        </div>
+        <div class="field">
+          <label for="budget-input">Budget for this month (Rs.)</label>
+          <input type="number" id="budget-input" step="0.01" placeholder="e.g. 50000">
+        </div>
+        <button type="submit" class="btn btn-primary">Save Budget</button>
+      </form>
+      <p class="error" id="budget-error"></p>
+
+      <!-- Summary cards -->
+      <div class="summary">
+        <div class="summary-item"><span class="summary-label">Budget</span><strong id="budget-amount">Not set</strong></div>
+        <div class="summary-item"><span class="summary-label">Total Spent</span><strong id="total-spent">Rs. 0.00</strong></div>
+        <div class="summary-item"><span class="summary-label">Remaining</span><strong id="remaining">-</strong></div>
+        <div class="summary-item"><span class="summary-label">% Used</span><strong id="percent-used">-</strong></div>
+      </div>
+
+      <div class="progress" aria-label="Budget used">
+        <div id="progress-bar" class="progress-bar none"></div>
+      </div>
+      <p id="budget-alert" class="budget-alert none" role="status"></p>
+    </section>
+
     <!-- Add expense form -->
     <section class="card" aria-labelledby="form-title">
       <h2 id="form-title">Add Expense</h2>
@@ -74,6 +104,7 @@
   </main>
 
   <script src="js/storage.js"></script>
+  <script src="js/budget.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

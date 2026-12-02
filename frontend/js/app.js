@@ -25,14 +25,6 @@ function todayString() {
   return `${now.getFullYear()}-${month}-${day}`;
 }
 
-// 1500 -> "1,500.00"
-function formatMoney(amount) {
-  return amount.toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
-}
-
 // Check that a string is a real calendar date like 2026-12-02
 function isValidDate(text) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
@@ -115,6 +107,7 @@ function handleSubmit(event) {
   persistExpenses();
   resetForm();
   renderTable();
+  renderBudget();
 }
 
 // ---------- Table ----------
@@ -171,6 +164,7 @@ function deleteExpense(id) {
   });
   persistExpenses();
   renderTable();
+  renderBudget();
 }
 
 // ---------- Start ----------
@@ -180,6 +174,7 @@ function init() {
   document.getElementById("date").value = todayString();
   document.getElementById("expense-form").addEventListener("submit", handleSubmit);
   renderTable();
+  initBudget(function () { return expenses; });
 }
 
 init();

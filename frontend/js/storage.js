@@ -15,6 +15,31 @@ function loadExpenses() {
   }
 }
 
+const BUDGETS_KEY = "set_budgets";
+
+// Read saved budgets: an object like { "2026-12": 50000 }
+function loadBudgets() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(BUDGETS_KEY));
+    const isObject = saved !== null && typeof saved === "object" && !Array.isArray(saved);
+    return isObject ? saved : {};
+  } catch (error) {
+    console.error("Could not load budgets:", error);
+    return {};
+  }
+}
+
+// Save the budgets object. Returns true if it worked, false if it failed.
+function saveBudgets(budgets) {
+  try {
+    localStorage.setItem(BUDGETS_KEY, JSON.stringify(budgets));
+    return true;
+  } catch (error) {
+    console.error("Could not save budgets:", error);
+    return false;
+  }
+}
+
 // Save the expenses list. Returns true if it worked, false if it failed.
 function saveExpenses(expenses) {
   try {
