@@ -1,0 +1,107 @@
+/* ---------- Basic setup ---------- */
+:root {
+  --primary: #1d4ed8;
+  --primary-dark: #1e40af;
+  --danger: #b91c1c;
+  --text: #1f2937;
+  --muted: #4b5563;
+  --border: #d1d5db;
+  --bg: #f3f4f6;
+  --card: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ---------- Layout ---------- */
+.site-header {
+  background: var(--primary);
+  color: #fff;
+  padding: 20px 16px;
+  text-align: center;
+}
+.site-header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+.site-header p { margin: 0; }
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.card h2 { margin-top: 0; font-size: 1.25rem; }
+
+/* ---------- Form ---------- */
+.field { margin-bottom: 14px; }
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+input:focus, select:focus, .btn:focus {
+  outline: 3px solid #93c5fd;
+}
+input.invalid, select.invalid { border-color: var(--danger); }
+
+.error {
+  color: var(--danger);
+  font-size: 0.95rem;
+  margin: 4px 0 0;
+  min-height: 1.2em;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-danger { background: var(--danger); color: #fff; padding: 6px 12px; }
+.btn-danger:hover { background: #991b1b; }
+
+/* ---------- Table ---------- */
+.table-wrap { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th { background: #e5e7eb; }
+.num { text-align: right; }
+
+.empty { color: var(--muted); text-align: center; margin: 12px 0 0; }
+
+/* ---------- Phone screens ---------- */
+@media (max-width: 600px) {
+  .site-header h1 { font-size: 1.3rem; }
+  .btn-primary { width: 100%; }
+}
