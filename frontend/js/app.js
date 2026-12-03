@@ -44,6 +44,8 @@ function validateExpense(data) {
   const amount = Number(data.amount);
   if (data.amount === "" || isNaN(amount) || amount <= 0) {
     errors.amount = "Enter an amount greater than 0.";
+  } else if (amount > MAX_AMOUNT) {
+    errors.amount = "Amount is too large (maximum Rs. " + formatMoney(MAX_AMOUNT) + ").";
   }
   if (!CATEGORIES.includes(data.category)) {
     errors.category = "Please choose a category.";

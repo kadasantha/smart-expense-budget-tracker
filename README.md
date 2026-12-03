@@ -55,4 +55,13 @@ To regenerate the data and models: `python ml/generate_data.py`, then run `ml/tr
 | 6 | ML training notebook | done |
 | 7 | Flask API + pytest | done |
 | 8 | Connect frontend to API (Insights panel) | done |
-| 9 | Testing, polish, final README | todo |
+| 9 | Testing, polish, final README | done |
+
+## Testing
+- Backend: `pytest` in `backend/` (36 tests passed on the last run).
+- Frontend: manual checklist in `docs/test-checklist.md`.
+
+## Results (from `ml/models/metrics.json`)
+- Forecast (month-end spending, 80/20 split by user): Ridge MAE Rs. 8,361.89, R2 0.701. The baseline (average daily spend x days) had MAE Rs. 27,945.84.
+- Unusual expense detection (Isolation Forest, contamination 0.01, features ratio + category + weekday): precision 0.737, recall 0.498, F1 0.594 on the synthetic data.
+- The data is synthetic, so these numbers show the method works, not how it would do on real users.

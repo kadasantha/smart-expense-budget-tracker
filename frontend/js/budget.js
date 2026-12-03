@@ -2,6 +2,7 @@
 // Loaded before app.js. app.js calls initBudget() once and renderBudget() after changes.
 
 const WARNING_PERCENT = 80; // yellow warning starts here
+const MAX_AMOUNT = 100000000; // largest amount accepted for an expense or a budget (also used by app.js)
 
 let budgets = loadBudgets();  // e.g. { "2026-12": 50000 }
 let getExpenses = function () { return []; }; // replaced by initBudget()
@@ -99,6 +100,10 @@ function handleBudgetSave(event) {
   }
   if (input.value.trim() === "" || isNaN(value) || value <= 0) {
     error.textContent = "Enter a budget greater than 0.";
+    return;
+  }
+  if (value > MAX_AMOUNT) {
+    error.textContent = "Budget is too large (maximum Rs. " + formatMoney(MAX_AMOUNT) + ").";
     return;
   }
   error.textContent = "";
