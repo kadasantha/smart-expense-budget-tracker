@@ -74,7 +74,7 @@ function drawMonthChart(list) {
       datasets: [{
         label: "Total spent (Rs.)",
         data: labels.map(function (month) { return totals[month]; }),
-        backgroundColor: "#1d4ed8"
+        backgroundColor: "#4f46e5"
       }]
     },
     options: {

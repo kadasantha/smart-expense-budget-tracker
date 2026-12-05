@@ -241,6 +241,24 @@ function renderAll() {
   updateInsightsNotice();
 }
 
+// ---------- Sidebar menu ----------
+
+// Highlights the menu link of the section that is currently on screen.
+function initMenu() {
+  const links = document.querySelectorAll(".menu-link");
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      links.forEach(function (link) {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+      });
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  links.forEach(function (link) {
+    observer.observe(document.querySelector(link.getAttribute("href")));
+  });
+}
+
 // ---------- Start ----------
 
 function init() {
@@ -255,6 +273,7 @@ function init() {
   const expensesProvider = function () { return expenses; };
   initBudget(expensesProvider, updateInsightsNotice);
   initInsights(expensesProvider);
+  initMenu();
   renderAll();
 }
 
